@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LearningwithLeo — -ED & -ING Adjectives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=DM+Sans:wght@400;500;700;800&family=Archivo+Black&family=Space+Mono:wght@400;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#171426;
+    --paper:#FFFDF8;
+
+    --lavender:#EDE4FF; --lavender-deep:#C7AFFF;
+    --mint:#DFFBEC;     --mint-deep:#8FE8B8;
+    --peach:#FFE7D2;    --peach-deep:#FFB988;
+    --sky:#DEF0FF;      --sky-deep:#8FCBFF;
+    --pink:#FFE1EE;     --pink-deep:#FF9EC4;
+    --sun:#FFF4B8;      --sun-deep:#FFDD4A;
+
+    --ed:#FF4D6D;
+    --ing:#FFA929;
+    --violet:#7B5CFF;
+
+    --shadow-off: 5px 5px 0px var(--ink);
+    --shadow-off-sm: 3px 3px 0px var(--ink);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;font-size:18px;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'DM Sans', sans-serif;
+    line-height:1.6;
+    font-size:1rem;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2', sans-serif;font-weight:700;margin:0;}
+  .mono{font-family:'Space Mono', monospace;}
+  .meme-font{font-family:'Archivo Black', sans-serif;text-transform:uppercase;}
+  .hand{font-family:'Caveat',cursive;font-weight:700;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;position:relative;}
+
+  /* ===== Nav ===== */
+  header.nav{position:sticky;top:0;z-index:80;background:rgba(255,253,248,0.94);backdrop-filter:blur(6px);border-bottom:3px solid var(--ink);}
+  .navbar{display:flex;align-items:center;justify-content:space-between;padding:12px 24px;max-width:1160px;margin:0 auto;}
+  .brand{display:flex;align-items:center;gap:10px;}
+  .brand-mark{width:42px;height:42px;flex:none;}
+  .brand-text{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.4rem;}
+  .brand-text span{color:var(--ed);}
+  nav.links{display:flex;flex-wrap:wrap;gap:4px;}
+  nav.links a{font-family:'DM Sans',sans-serif;font-weight:700;font-size:0.85rem;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:20px;transition:background .15s, color .15s, transform .1s;}
+  nav.links a:hover{background:var(--violet);color:#fff;transform:translateY(-1px);}
+
+  /* ===== Stickers / stamps ===== */
+  .sticker{display:inline-flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-weight:700;font-size:0.8rem;text-transform:uppercase;padding:7px 14px;background:#fff;border:2.5px solid var(--ink);border-radius:20px;box-shadow:var(--shadow-off-sm);transform:rotate(-2deg);}
+  .sticker.ed{color:var(--ed);}
+  .sticker.ing{color:#8a5f00;background:var(--sun);}
+  .sticker.violet{color:var(--violet);}
+  .sticker.tilt-r{transform:rotate(2deg);}
+
+  /* floating background stickers behind section headers */
+  .sec-head{position:relative;max-width:680px;margin-bottom:38px;z-index:2;}
+  .bg-sticker{position:absolute;z-index:0;pointer-events:none;opacity:0.55;font-size:2.6rem;filter:saturate(1.1);user-select:none;}
+  .bg-sticker.small{font-size:1.8rem;}
+  .bg-sticker.big{font-size:3.4rem;}
+
+  /* ===== Buttons ===== */
+  .btn{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.08rem;padding:14px 28px;border-radius:40px;text-decoration:none;display:inline-flex;align-items:center;gap:8px;border:3px solid var(--ink);box-shadow:var(--shadow-off);transition:transform .1s, box-shadow .1s;}
+  .btn:active,.btn:hover{transform:translate(2px,2px);box-shadow:1px 1px 0px var(--ink);}
+  .btn.solid{background:var(--ed);color:#fff;}
+  .btn.ghost{background:#fff;color:var(--ink);}
+  .btn.sun{background:var(--sun-deep);color:var(--ink);}
+
+  /* ===== Section shells ===== */
+  section{padding:72px 0;position:relative;overflow:hidden;}
+  .sec-home{background:var(--lavender);}
+  .sec-vocab{background:var(--mint);}
+  .sec-grammar{background:var(--peach);}
+  .sec-meme{background:var(--sun);}
+  .sec-reading{background:var(--sky);}
+  .sec-pron{background:var(--pink);}
+  .sec-gaming{background:var(--lavender-deep);}
+  .sec-activities{background:var(--mint);}
+  .sec-test{background:var(--peach);}
+  .sec-forum{background:var(--sky);}
+
+  .eyebrow{font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;text-transform:uppercase;letter-spacing:0.05em;margin-bottom:12px;display:inline-block;background:#fff;border:2.5px solid var(--ink);border-radius:20px;padding:5px 14px;position:relative;z-index:2;}
+  .sec-head h2{font-size:clamp(2rem,3.6vw,2.8rem);position:relative;z-index:2;}
+  .sec-head p{color:var(--ink);opacity:0.78;margin-top:12px;font-size:1.12rem;position:relative;z-index:2;max-width:56ch;}
+
+  /* ===== Hero ===== */
+  .hero-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:52px;align-items:center;position:relative;}
+  .hero h1{font-size:clamp(2.5rem,4.8vw,3.9rem);line-height:1.06;position:relative;z-index:2;}
+  .hero h1 em{font-style:normal;color:var(--ed);position:relative;}
+  .squiggle-under{position:absolute;left:0;bottom:-8px;width:100%;height:14px;}
+  .hero p.lede{font-size:1.2rem;opacity:0.82;max-width:48ch;margin-top:20px;position:relative;z-index:2;}
+  .hero-ctas{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;position:relative;z-index:2;}
+
+  .polaroid{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:16px;box-shadow:9px 9px 0px var(--violet);transform:rotate(2deg);position:relative;z-index:2;}
+  .polaroid img{border-radius:10px;}
+  .polaroid-cap{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-family:'Space Mono',monospace;font-weight:700;font-size:0.78rem;}
+
+  /* ===== Card grids ===== */
+  .grid{display:grid;gap:24px;position:relative;z-index:2;}
+  .grid.cols-3{grid-template-columns:repeat(3,1fr);}
+  .grid.cols-2{grid-template-columns:repeat(2,1fr);}
+  .card{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:24px;box-shadow:var(--shadow-off);transition:transform .12s, box-shadow .12s;}
+  .card:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0px var(--ink);}
+  .card h3{font-size:1.2rem;margin-bottom:8px;font-family:'Baloo 2',sans-serif;}
+  .card p{opacity:0.8;font-size:1rem;margin:0 0 14px;}
+  .grid.cols-3 .card:nth-child(3n+1){transform:rotate(-1deg);}
+  .grid.cols-3 .card:nth-child(3n+2){transform:rotate(0.6deg);}
+  .grid.cols-3 .card:nth-child(3n+3){transform:rotate(-0.6deg);}
+  .grid.cols-3 .card:hover{transform:translate(-2px,-3px) rotate(0deg) !important;}
+
+  .washi{position:absolute;top:-10px;left:22px;width:56px;height:20px;background:var(--sun-deep);opacity:0.85;transform:rotate(-4deg);border:1px solid rgba(0,0,0,0.15);}
+
+  .pill-link{font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;text-transform:uppercase;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:6px;border-bottom:3px solid var(--violet);padding-bottom:2px;}
+  .pill-link:hover{color:var(--violet);}
+
+  .badge-row{display:flex;gap:12px;margin-bottom:10px;flex-wrap:wrap;position:relative;z-index:2;}
+
+  /* activity cards */
+  .activity-card{display:flex;flex-direction:column;height:100%;}
+  .activity-tool{font-family:'Space Mono',monospace;font-weight:700;font-size:0.75rem;text-transform:uppercase;color:#fff;background:var(--violet);display:inline-block;padding:5px 12px;border-radius:20px;margin-bottom:12px;width:fit-content;border:2px solid var(--ink);}
+  .activity-card .fill{flex:1;}
+
+  /* ===== Slide deck (grammar) ===== */
+  .deck{background:#fff;border:3px solid var(--ink);border-radius:22px;box-shadow:var(--shadow-off);overflow:hidden;position:relative;z-index:2;margin-top:8px;}
+  .deck-top{display:flex;justify-content:space-between;align-items:center;padding:14px 22px;border-bottom:3px solid var(--ink);background:var(--peach);}
+  .deck-top span{font-family:'Space Mono',monospace;font-weight:700;font-size:0.85rem;}
+  .deck-stage{position:relative;min-height:420px;}
+  .slide{display:none;padding:38px 40px 30px;grid-template-columns:1fr 1fr;gap:30px;align-items:center;min-height:420px;}
+  .slide.active{display:grid;}
+  .slide h3{font-size:1.6rem;margin-bottom:10px;}
+  .slide p{font-size:1.08rem;opacity:0.82;}
+  .slide .visual{display:flex;justify-content:center;}
+  .slide .visual svg{width:100%;max-width:260px;height:auto;}
+  .slide .ex{margin-top:14px;background:var(--mint);border:2px solid var(--ink);border-radius:12px;padding:10px 14px;font-size:1rem;}
+  .deck-nav{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-top:3px solid var(--ink);background:#fff;}
+  .deck-dots{display:flex;gap:8px;}
+  .dot{width:11px;height:11px;border-radius:50%;background:#ddd;border:2px solid var(--ink);cursor:pointer;}
+  .dot.active{background:var(--ed);}
+  .deck-btn{font-family:'Baloo 2',sans-serif;font-weight:700;border:2.5px solid var(--ink);background:#fff;border-radius:30px;padding:8px 18px;cursor:pointer;box-shadow:3px 3px 0 var(--ink);}
+  .deck-btn:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink);}
+
+  /* ===== Meme corner (real gifs) ===== */
+  .meme-card{background:#fff;border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-off);display:flex;flex-direction:column;}
+  .meme-top, .meme-bottom{text-align:center;padding:12px 14px;font-size:1.15rem;line-height:1.2;}
+  .meme-top{color:var(--ink);}
+  .meme-bottom{color:var(--ed);}
+  .gif-frame{aspect-ratio:1/1;background:#000;position:relative;}
+  .gif-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .gif-credit{font-family:'Space Mono',monospace;font-size:0.68rem;opacity:0.55;text-align:center;padding:6px 0 0;}
+
+  /* ===== Grammar wheel intro (kept smaller, above deck) ===== */
+  .rule-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px;position:relative;z-index:2;}
+  .rule-card{border:3px solid var(--ink);border-radius:16px;padding:18px 20px;background:#fff;box-shadow:var(--shadow-off-sm);}
+  .rule-card h3{font-size:1.15rem;}
+  .rule-card p{margin:6px 0 0;opacity:0.8;font-size:1rem;}
+  .rule-card .tag{font-family:'Space Mono',monospace;font-weight:700;font-size:0.78rem;}
+  .rule-card.ed .tag{color:var(--ed);}
+  .rule-card.ing .tag{color:#8a5f00;}
+  .rule-card.violet .tag{color:var(--violet);}
+
+  /* video */
+  .video-frame{border:3px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-off);aspect-ratio:16/9;background:#000;}
+  .video-frame iframe{width:100%;height:100%;border:0;}
+
+  /* gaming */
+  .game-panel{background:var(--ink);color:#fff;border-radius:22px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;border:3px solid var(--ink);box-shadow:9px 9px 0px var(--violet);position:relative;z-index:2;}
+  .game-panel h3{color:#fff;font-size:1.6rem;}
+  .game-panel p{color:#D8D4EA;font-size:1.05rem;}
+  .game-panel .btn.solid{background:var(--sun-deep);border-color:#fff;color:var(--ink);}
+
+  /* ===== Reading section richer layout ===== */
+  .diary{background:#fff;border:3px solid var(--ink);border-radius:18px;padding:30px;box-shadow:var(--shadow-off);position:relative;}
+  .diary p{font-size:1.1rem;}
+  .diary-row{display:flex;gap:16px;align-items:flex-start;margin-top:18px;}
+  .diary-row img, .diary-row .doodle{width:92px;height:92px;border-radius:12px;border:2.5px solid var(--ink);flex:none;background:#fff;}
+  .diary-row .doodle{display:flex;align-items:center;justify-content:center;}
+  .diary-row .cap{font-size:0.95rem;opacity:0.85;}
+
+  /* ===== Forum mock wall ===== */
+  .wall{background:#fff;border:3px solid var(--ink);border-radius:20px;padding:6px;box-shadow:var(--shadow-off);position:relative;z-index:2;}
+  .wall-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:3px solid var(--ink);}
+  .wall-head h3{font-size:1.3rem;}
+  .wall-live{display:flex;align-items:center;gap:6px;font-family:'Space Mono',monospace;font-size:0.78rem;font-weight:700;color:var(--ed);}
+  .wall-live .dotpulse{width:9px;height:9px;border-radius:50%;background:var(--ed);}
+  .wall-posts{display:flex;flex-direction:column;gap:2px;padding:14px 8px;}
+  .post{display:flex;gap:14px;padding:14px 12px;border-radius:14px;transition:background .1s;}
+  .post:hover{background:var(--mint);}
+  .avatar{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2',sans-serif;font-weight:700;color:#fff;font-size:1rem;border:2.5px solid var(--ink);}
+  .post-body{flex:1;}
+  .post-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;}
+  .post-name{font-weight:700;font-family:'Baloo 2',sans-serif;}
+  .post-time{font-size:0.82rem;opacity:0.55;font-family:'Space Mono',monospace;}
+  .post-text{margin-top:4px;font-size:1.02rem;}
+  .post-reactions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;}
+  .react-chip{font-family:'Space Mono',monospace;font-size:0.78rem;background:var(--paper);border:2px solid var(--ink);border-radius:20px;padding:3px 10px;}
+  .reply{margin-left:58px;margin-top:8px;padding:10px 12px;background:var(--peach);border-radius:12px;border:2px solid var(--ink);font-size:0.95rem;}
+  .reply strong{font-family:'Baloo 2',sans-serif;}
+  .wall-cta{padding:20px;border-top:3px dashed var(--ink);text-align:center;}
+
+  /* footer */
+  footer{background:var(--ink);color:#fff;padding:56px 0 32px;}
+  footer h2{color:#fff;font-size:1.4rem;margin-bottom:16px;}
+  footer .credit-list{list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:0.92rem;color:#C9C6DD;}
+  footer .credit-list li{border-bottom:1px solid rgba(255,255,255,0.14);padding-bottom:10px;}
+  footer a{color:var(--sun-deep);text-decoration:none;}
+  footer a:hover{text-decoration:underline;}
+  .foot-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.14);font-family:'Space Mono',monospace;font-size:0.8rem;color:#8B87A3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+
+  @media (max-width:860px){
+    nav.links{display:none;}
+    .hero-grid{grid-template-columns:1fr;}
+    .grid.cols-3{grid-template-columns:1fr 1fr;}
+    .grid.cols-2{grid-template-columns:1fr;}
+    .game-panel{grid-template-columns:1fr;}
+    .rule-cards{grid-template-columns:1fr;}
+    .slide{grid-template-columns:1fr;padding:26px;}
+    .reply{margin-left:0;}
+  }
+  @media (max-width:560px){
+    .grid.cols-3{grid-template-columns:1fr;}
+    html{font-size:16.5px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="navbar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" fill="none">
+        <circle cx="24" cy="24" r="22" fill="#FF4D6D"/>
+        <circle cx="24" cy="20" r="9" fill="#FFFDF8"/>
+        <path d="M11 33c2-6 7-9 13-9s11 3 13 9" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" fill="none"/>
+        <circle cx="20.5" cy="19" r="1.6" fill="#171426"/>
+        <circle cx="27.5" cy="19" r="1.6" fill="#171426"/>
+        <path d="M21 23c1.2 1 4.8 1 6 0" stroke="#171426" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <div class="brand-text">Learningwith<span>Leo</span></div>
+    </div>
+    <nav class="links">
+      <a href="#home">Home</a>
+      <a href="#vocabulary">Vocab</a>
+      <a href="#grammar">Grammar</a>
+      <a href="#meme">Memes</a>
+      <a href="#reading">Reading</a>
+      <a href="#pronunciation">Speak</a>
+      <a href="#gaming">Play</a>
+      <a href="#activities">Activities</a>
+      <a href="#test">Test</a>
+      <a href="#forum">Forum</a>
+      <a href="#credits">Credits</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===================== HOME ===================== -->
+<section id="home" class="sec-home">
+  <span class="bg-sticker big" style="top:6%;right:6%;">✨</span>
+  <span class="bg-sticker small" style="bottom:8%;left:4%;">💫</span>
+  <span class="bg-sticker small" style="top:60%;right:2%;">🎀</span>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="sticker ed">✦ new drop</span>
+      <h1 style="margin-top:16px;">Learn English the way <em>feelings</em>
+        <svg class="squiggle-under" viewBox="0 0 200 14" preserveAspectRatio="none" style="width:150px;display:inline-block;position:relative;top:6px;"><path d="M2 8 Q20 2 40 8 T80 8 T120 8 T160 8 T198 8" fill="none" stroke="#FF4D6D" stroke-width="4" stroke-linecap="round"/></svg>
+        actually work.</h1>
+      <p class="lede">LearningwithLeo is a free hub for EFL learners — vocab, grammar, reading, pronunciation and games, all wrapped around one grammar point that trips up literally everyone at first: <strong>-ED vs -ING</strong> adjectives. This drop: <em>bored</em> vs. <em>boring</em>, <em>excited</em> vs. <em>exciting</em>, and the mistake almost everyone makes at least once.</p>
+      <div class="hero-ctas">
+        <a href="#grammar" class="btn solid">Start the lesson →</a>
+        <a href="#meme" class="btn ghost">See the memes 👀</a>
+      </div>
+      <div class="badge-row" style="margin-top:28px;">
+        <span class="sticker ed">-ed = how i feel</span>
+        <span class="sticker ing tilt-r">-ing = what caused it</span>
+      </div>
+    </div>
+    <div class="polaroid">
+      <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Teacher%20and%20students%20in%20day%20school%20classroom%20-%20NARA%20-%20295151.jpg" alt="A teacher working with students in a classroom" loading="lazy">
+      <div class="polaroid-cap">
+        <span>classroom fit check</span>
+        <span>📸 public domain</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== VOCABULARY ===================== -->
+<section id="vocabulary" class="sec-vocab">
+  <span class="bg-sticker big" style="top:4%;left:4%;">⭐</span>
+  <span class="bg-sticker small" style="top:10%;right:8%;">🌈</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">01 · vocabulary</span>
+      <h2>Twelve feeling-words worth collecting</h2>
+      <p>Every -ED adjective has an -ING twin. Learn them in pairs and you'll never mix them up again.</p>
+    </div>
+    <div class="grid cols-3">
+      <div class="card"><span class="sticker ed" style="margin-bottom:10px;">bored / boring</span><p>I was <strong>bored</strong> in that meeting. It was a <strong>boring</strong> meeting.</p></div>
+      <div class="card"><span class="sticker ing" style="margin-bottom:10px;">excited / exciting</span><p>She's <strong>excited</strong> about the trip. It's going to be an <strong>exciting</strong> trip.</p></div>
+      <div class="card"><span class="sticker ed" style="margin-bottom:10px;">tired / tiring</span><p>I feel <strong>tired</strong> after class. It was a <strong>tiring</strong> day.</p></div>
+      <div class="card"><span class="sticker ing" style="margin-bottom:10px;">confused / confusing</span><p>I'm <strong>confused</strong> by the map. This map is <strong>confusing</strong>.</p></div>
+      <div class="card"><span class="sticker ed" style="margin-bottom:10px;">frightened / frightening</span><p>The kids were <strong>frightened</strong>. The film was <strong>frightening</strong>.</p></div>
+      <div class="card"><span class="sticker ing" style="margin-bottom:10px;">interested / interesting</span><p>I'm <strong>interested</strong> in art. Art history is <strong>interesting</strong>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GRAMMAR ===================== -->
+<section id="grammar" class="sec-grammar">
+  <span class="bg-sticker big" style="top:5%;right:5%;">📎</span>
+  <span class="bg-sticker small" style="bottom:6%;left:6%;">✏️</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">02 · grammar</span>
+      <h2>-ED and -ING adjectives: cause and effect</h2>
+      <p>Both come from verbs. The ending tells you which side of the feeling you're describing. Swipe through Leo's slide deck below 👇</p>
+    </div>
+
+    <div class="rule-cards">
+      <div class="rule-card ing"><span class="tag">-ING RULE</span><h3>Describes the cause</h3><p>This lesson is <strong>boring</strong>. My neighbour is <strong>annoying</strong>.</p></div>
+      <div class="rule-card ed"><span class="tag">-ED RULE</span><h3>Describes the effect</h3><p>I am <strong>bored</strong>. I feel <strong>annoyed</strong> by the noise.</p></div>
+      <div class="rule-card violet"><span class="tag">QUICK TEST</span><h3>Cause or feeling?</h3><p>Only people can be -ED. Things (and causes) are -ING.</p></div>
+    </div>
+
+    <!-- SLIDE DECK -->
+    <div class="deck">
+      <div class="deck-top">
+        <span>🦁 Leo's Slide Deck</span>
+        <span id="slideCounter">1 / 6</span>
+      </div>
+      <div class="deck-stage">
+
+        <div class="slide active" data-i="0">
+          <div>
+            <h3>Slide 1 — Meet the twins</h3>
+            <p>Almost every -ED adjective has an -ING sibling, built from the same verb. Same root, opposite job.</p>
+            <div class="ex">bore → <strong>bored</strong> (feeling) / <strong>boring</strong> (cause)</div>
+          </div>
+          <div class="visual"><svg viewBox="0 0 200 200"><circle cx="65" cy="90" r="55" fill="#FF9EC4" stroke="#171426" stroke-width="4"/><circle cx="135" cy="90" r="55" fill="#FFDD4A" stroke="#171426" stroke-width="4"/><text x="65" y="96" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="16">-ED</text><text x="135" y="96" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="16">-ING</text></svg></div>
+        </div>
+
+        <div class="slide" data-i="1">
+          <div>
+            <h3>Slide 2 — The -ING rule</h3>
+            <p>Use -ING for the thing, person or situation that <em>causes</em> a feeling in someone else.</p>
+            <div class="ex">"This movie is <strong>thrilling</strong>." → the movie causes the thrill.</div>
+          </div>
+          <div class="visual"><svg viewBox="0 0 200 200"><rect x="30" y="60" width="140" height="90" rx="14" fill="#FFDD4A" stroke="#171426" stroke-width="4"/><text x="100" y="112" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="20">boring</text><path d="M100 150 L100 175" stroke="#171426" stroke-width="4" marker-end="url(#a2)"/><defs><marker id="a2" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 Z" fill="#171426"/></marker></defs><text x="100" y="192" text-anchor="middle" font-family="Space Mono" font-size="11">the CAUSE</text></svg></div>
+        </div>
+
+        <div class="slide" data-i="2">
+          <div>
+            <h3>Slide 3 — The -ED rule</h3>
+            <p>Use -ED for the person who <em>experiences</em> the feeling. It's the result, not the cause.</p>
+            <div class="ex">"I felt <strong>thrilled</strong>." → I received the feeling.</div>
+          </div>
+          <div class="visual"><svg viewBox="0 0 200 200"><circle cx="100" cy="90" r="60" fill="#FF9EC4" stroke="#171426" stroke-width="4"/><circle cx="82" cy="78" r="6" fill="#171426"/><circle cx="118" cy="78" r="6" fill="#171426"/><path d="M75 108 Q100 128 125 108" stroke="#171426" stroke-width="4" fill="none" stroke-linecap="round"/><text x="100" y="175" text-anchor="middle" font-family="Space Mono" font-size="11">the RESULT</text></svg></div>
+        </div>
+
+        <div class="slide" data-i="3">
+          <div>
+            <h3>Slide 4 — Side by side</h3>
+            <p>Compare the same idea told two ways — notice how the subject changes.</p>
+            <div class="ex">The exam was <strong>exhausting</strong>. → I felt <strong>exhausted</strong> after the exam.</div>
+          </div>
+          <div class="visual"><svg viewBox="0 0 200 200"><rect x="15" y="40" width="80" height="120" rx="12" fill="#FFDD4A" stroke="#171426" stroke-width="3"/><rect x="105" y="40" width="80" height="120" rx="12" fill="#FF9EC4" stroke="#171426" stroke-width="3"/><text x="55" y="105" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="14">exam</text><text x="145" y="105" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="14">me</text><path d="M97 100 L103 100" stroke="#171426" stroke-width="4" marker-end="url(#a3)"/><defs><marker id="a3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#171426"/></marker></defs></svg></div>
+        </div>
+
+        <div class="slide" data-i="4">
+          <div>
+            <h3>Slide 5 — Common mix-ups</h3>
+            <p>These are the pairs learners confuse most. Read each one out loud twice.</p>
+            <div class="ex">interested/interesting · annoyed/annoying · amazed/amazing · embarrassed/embarrassing</div>
+          </div>
+          <div class="visual"><svg viewBox="0 0 200 200"><path d="M40 160 Q100 20 160 160" fill="none" stroke="#171426" stroke-width="4" stroke-dasharray="8 8"/><circle cx="40" cy="160" r="10" fill="#FF9EC4" stroke="#171426" stroke-width="3"/><circle cx="160" cy="160" r="10" fill="#FFDD4A" stroke="#171426" stroke-width="3"/><text x="40" y="185" text-anchor="middle" font-family="Space Mono" font-size="10">-ED</text><text x="160" y="185" text-anchor="middle" font-family="Space Mono" font-size="10">-ING</text></svg></div>
+        </div>
+
+        <div class="slide" data-i="5">
+          <div>
+            <h3>Slide 6 — Your turn</h3>
+            <p>Finish the sentence out loud: "Today I feel _____ because my morning was so _____."</p>
+            <div class="ex">Then head to the meme corner to see this rule go very wrong 👇</div>
+          </div>
+          <div class="visual"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="70" fill="none" stroke="#171426" stroke-width="4" stroke-dasharray="4 8"/><text x="100" y="108" text-anchor="middle" font-family="Baloo 2" font-weight="700" font-size="22">✓</text></svg></div>
+        </div>
+
+      </div>
+      <div class="deck-nav">
+        <button class="deck-btn" onclick="moveSlide(-1)">← Prev</button>
+        <div class="deck-dots" id="deckDots"></div>
+        <button class="deck-btn" onclick="moveSlide(1)">Next →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== MEME CORNER ===================== -->
+<section id="meme" class="sec-meme">
+  <span class="bg-sticker big" style="top:5%;left:8%;">💀</span>
+  <span class="bg-sticker small" style="bottom:8%;right:6%;">🔥</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">03 · meme corner</span>
+      <h2>The mistake, immortalized (in gif form)</h2>
+      <p>Real talk: this is the #1 grammar L that even confident speakers take. Real reaction GIFs from GIPHY, one per feeling.</p>
+    </div>
+    <div class="grid cols-3">
+
+      <div class="meme-card">
+        <div class="meme-top meme-font">"i am boring"</div>
+        <div class="gif-frame"><iframe src="https://giphy.com/embed/iDJtR5bJczom5T1tv6" title="bored reaction gif" allowfullscreen></iframe></div>
+        <div class="meme-bottom meme-font">sir this is a cry for help</div>
+        <div class="gif-credit">GIF via GIPHY</div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-top meme-font">bro says "i'm confusing"</div>
+        <div class="gif-frame"><iframe src="https://giphy.com/embed/l0K45fwBufXrJM2jK" title="confused reaction gif" allowfullscreen></iframe></div>
+        <div class="meme-bottom meme-font">no bro. you mean confused 💀</div>
+        <div class="gif-credit">GIF via GIPHY</div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-top meme-font">me after 1 correct answer</div>
+        <div class="gif-frame"><iframe src="https://giphy.com/embed/3oz8xUBD4CZm90iZYQ" title="excited reaction gif" allowfullscreen></iframe></div>
+        <div class="meme-bottom meme-font">EXCITED. not "exciting." 😤</div>
+        <div class="gif-credit">GIF via GIPHY</div>
+      </div>
+
+      <div class="meme-card">
+        <div class="meme-top meme-font">the exam, unprovoked:</div>
+        <div class="gif-frame"><iframe src="https://giphy.com/embed/3o6Ztk5ZWTLD7kvw7C" title="tired reaction gif" allowfullscreen></iframe></div>
+        <div class="meme-bottom meme-font">EXHAUSTING. i am exhausted.</div>
+        <div class="gif-credit">GIF via GIPHY</div>
+      </div>
+
+      <div class="meme-card" style="justify-content:center;">
+        <div class="meme-top meme-font">quick poll</div>
+        <div style="padding:30px 18px;text-align:center;">
+          <p class="hand" style="font-size:1.6rem;">"the lesson was boring" or "the lesson was bored"...?</p>
+        </div>
+        <div class="meme-bottom meme-font" style="color:var(--ing);">you know the answer now 😌</div>
+      </div>
+
+      <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:10px;">
+        <span class="sticker violet">it's giving grammar 🎀</span>
+        <span class="sticker ing tilt-r">real ones use -ed correctly</span>
+        <span class="sticker ed">no cap, this is the whole lesson</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== READING ===================== -->
+<section id="reading" class="sec-reading">
+  <span class="bg-sticker big" style="top:6%;right:6%;">📖</span>
+  <span class="bg-sticker small" style="bottom:10%;left:5%;">☕</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">04 · reading comprehension</span>
+      <h2>Leo's diary: a tiring but exciting day</h2>
+      <p>Read the short diary entry, then check how many -ED/-ING adjectives you can spot — pictures included so you can picture the whole day.</p>
+    </div>
+    <div class="grid cols-2" style="align-items:start;">
+      <div class="diary">
+        <div class="washi"></div>
+        <p>"Today was <strong>exhausting</strong>. I woke up feeling <strong>excited</strong> because it was my first English exam, but the bus ride was so <strong>frustrating</strong> — it was late! By the time I got there I felt a bit <strong>stressed</strong>. The listening section was genuinely <strong>confusing</strong>, but the reading text about volcanoes was actually <strong>fascinating</strong>. I left feeling <strong>tired</strong> but <strong>satisfied</strong>."</p>
+
+        <div class="diary-row">
+          <div class="doodle"><svg viewBox="0 0 60 60" width="56"><rect x="6" y="20" width="48" height="24" rx="6" fill="#FFDD4A" stroke="#171426" stroke-width="3"/><circle cx="18" cy="46" r="6" fill="#fff" stroke="#171426" stroke-width="3"/><circle cx="42" cy="46" r="6" fill="#fff" stroke="#171426" stroke-width="3"/><rect x="12" y="12" width="14" height="10" fill="#FFDD4A" stroke="#171426" stroke-width="3"/></svg></div>
+          <p class="cap">🚌 The <strong>frustrating</strong> late bus — first stop of the story.</p>
+        </div>
+        <div class="diary-row">
+          <div class="doodle"><svg viewBox="0 0 60 60" width="56"><path d="M10 50 L25 15 L40 50 Z" fill="#FF9EC4" stroke="#171426" stroke-width="3"/><path d="M22 30 Q25 20 28 30" fill="#FFDD4A" stroke="#171426" stroke-width="2"/><rect x="4" y="50" width="52" height="6" fill="#171426"/></svg></div>
+          <p class="cap">🌋 The <strong>fascinating</strong> volcano reading text.</p>
+        </div>
+      </div>
+      <div>
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/US%20Navy%20100227-N-0995C-010%20A%20Sailor%20reads%20to%20a%20class%20of%20kindergarten%20students%20at%20Iroquois%20Point%20Elementary%20School.jpg" alt="A reader shares a story with a group of young students" loading="lazy" style="border-radius:14px;border:3px solid var(--ink);box-shadow:var(--shadow-off);margin-bottom:18px;">
+        <div class="card">
+          <h3>Try it yourself</h3>
+          <p>Underline every -ED adjective in pink and every -ING adjective in yellow. Then compare with a partner: did the writer feel something, or describe something?</p>
+          <span class="pill-link">📎 download comprehension questions (5 items)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRONUNCIATION ===================== -->
+<section id="pronunciation" class="sec-pron">
+  <span class="bg-sticker big" style="top:6%;left:6%;">🎧</span>
+  <span class="bg-sticker small" style="bottom:8%;right:8%;">🎤</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">05 · pronunciation</span>
+      <h2>Watch, listen, repeat</h2>
+      <p>The tricky part isn't the spelling — it's remembering which syllable gets the stress. Watch this short video, then practise out loud.</p>
+    </div>
+    <div class="grid cols-2" style="align-items:center;">
+      <div class="video-frame"><iframe src="https://www.youtube.com/embed/Qsmw3f4PMrI" title="ED vs ING Adjectives in English — YouTube" allowfullscreen></iframe></div>
+      <div>
+        <h3 style="font-size:1.3rem;margin-bottom:10px;">"ED vs ING Adjectives in English"</h3>
+        <p style="opacity:0.8;">A clear, beginner-friendly video walking through 15 common -ED/-ING pairs with example sentences and pronunciation practice.</p>
+        <p style="margin-top:14px;"><a class="pill-link" href="https://www.youtube.com/watch?v=Qsmw3f4PMrI" target="_blank" rel="noopener">watch on youtube ↗</a></p>
+        <div class="badge-row" style="margin-top:18px;">
+          <span class="sticker ing">say the -ing with energy</span>
+          <span class="sticker ed tilt-r">say the -ed softly</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== GAMING ===================== -->
+<section id="gaming" class="sec-gaming">
+  <span class="bg-sticker big" style="top:6%;right:8%;">🎮</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" style="background:var(--ink);color:#fff;">06 · gaming</span>
+      <h2 style="color:var(--ink);">Play your way through the grammar</h2>
+      <p style="color:var(--ink);opacity:0.78;">Games make mistakes low-stakes — which is exactly how this grammar point gets learned best.</p>
+    </div>
+    <div class="game-panel">
+      <div>
+        <span class="sticker ing">🎮 gaming exercise</span>
+        <h3 style="margin-top:14px;">Maze Chase: Adjectives ending in -ed and -ing</h3>
+        <p>Run through the maze to the correct word while dodging the "enemies" — a fast, replayable way to drill the choice between forms. Built on Wordwall, playable on any device.</p>
+        <a class="btn solid" href="https://wordwall.net/resource/59187828/adjectives-ending-in-ed-and-ing" target="_blank" rel="noopener" style="margin-top:18px;">play the maze chase →</a>
+      </div>
+      <svg viewBox="0 0 300 220" width="100%">
+        <rect x="10" y="10" width="280" height="200" rx="14" fill="none" stroke="#FFF" stroke-width="2" stroke-dasharray="6 6"/>
+        <g stroke="#FFF" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.9"><path d="M30 190 L30 60 L110 60 L110 130 L190 130 L190 40 L270 40"/></g>
+        <circle cx="30" cy="190" r="9" fill="#FF9EC4"/><circle cx="270" cy="40" r="9" fill="#FFDD4A"/>
+        <text x="30" y="212" fill="#D8D4EA" font-family="Space Mono, monospace" font-size="9">bored</text>
+        <text x="248" y="30" fill="#D8D4EA" font-family="Space Mono, monospace" font-size="9">boring</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5 INTERACTIVE ACTIVITIES ===================== -->
+<section id="activities" class="sec-activities">
+  <span class="bg-sticker big" style="top:5%;left:5%;">🧩</span>
+  <span class="bg-sticker small" style="bottom:6%;right:6%;">✅</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">07 · interactive activities</span>
+      <h2>Five hands-on activities, made by fellow teachers</h2>
+      <p>Built with Wordwall, Genially and Quizizz, and shared publicly by their creators — click through to open and play each one.</p>
+    </div>
+    <div class="grid cols-3">
+
+      <div class="card activity-card">
+        <span class="activity-tool">Genially</span>
+        <div class="fill"><h3>-ED & -ING Adjectives: the interactive explainer</h3><p>A clickable presentation that walks through the rule with a "magic eye" reveal, then a set of fill-in-the-blank checks.</p></div>
+        <a class="pill-link" href="https://view.genially.com/66ec51eeb6d4267bd335ea8c/interactive-content--ed-and-ing-adjectives" target="_blank" rel="noopener">open activity ↗</a>
+      </div>
+
+      <div class="card activity-card">
+        <span class="activity-tool">Wordwall</span>
+        <div class="fill"><h3>Participle Quiz: -ing vs. -ed adjectives</h3><p>A fast multiple-choice quiz covering the most common confusable pairs, with instant scoring.</p></div>
+        <a class="pill-link" href="https://wordwall.net/en-us/community/adjectives-ed-ing" target="_blank" rel="noopener">open activity ↗</a>
+      </div>
+
+      <div class="card activity-card">
+        <span class="activity-tool">Quizizz</span>
+        <div class="fill"><h3>Adjectives: -ed and -ing adjectives (12 questions)</h3><p>A self-paced 12-question quiz — great as a warm-up before class or a self-check at home.</p></div>
+        <a class="pill-link" href="https://quizizz.com/admin/quiz/5facb755b9b188001bb738e9/adjectives-ed-and-ing-adjectives" target="_blank" rel="noopener">open activity ↗</a>
+      </div>
+
+      <div class="card activity-card">
+        <span class="activity-tool">Wordwall</span>
+        <div class="fill"><h3>Crossword: Adjectives Ending (A2)</h3><p>A vocabulary crossword built around feeling words — good for reinforcing spelling after the grammar is clear.</p></div>
+        <a class="pill-link" href="https://wordwall.net/resource/64463147/additional-language/adjectives-ending-vocabulary-activity-a2" target="_blank" rel="noopener">open activity ↗</a>
+      </div>
+
+      <div class="card activity-card">
+        <span class="activity-tool">Genially</span>
+        <div class="fill"><h3>-ED / -ING Adjectives — Speaking cards</h3><p>A set of randomised speaking prompts using -ed/-ing adjectives — perfect for pair or small-group conversation practice.</p></div>
+        <a class="pill-link" href="https://view.genially.com/65997db66cee240014cce9bc/presentation-eding-adjectives-speaking" target="_blank" rel="noopener">open activity ↗</a>
+      </div>
+
+      <div class="card activity-card" style="background:var(--ink);color:#fff;">
+        <span class="activity-tool" style="background:var(--sun-deep);color:var(--ink);">your turn</span>
+        <div class="fill"><h3 style="color:#fff;">Found a great activity?</h3><p style="color:#D8D4EA;">Share the link in the class forum below — Leo's collection grows with every teacher who joins in.</p></div>
+        <a class="pill-link" href="#forum" style="color:var(--sun-deep);border-color:var(--sun-deep);">go to the forum ↓</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TEST ===================== -->
+<section id="test" class="sec-test">
+  <span class="bg-sticker big" style="top:6%;right:6%;">📝</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">08 · check yourself</span>
+      <h2>Take the test</h2>
+      <p>Ready to see what stuck? This graded quiz gives instant feedback and explanations for every answer.</p>
+    </div>
+    <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:32px;transform:none;">
+      <div>
+        <span class="sticker ed">test · 12 questions</span>
+        <h3 style="margin-top:12px;">Quizizz: -ED and -ING Adjectives</h3>
+        <p style="max-width:48ch;">Multiple choice, roughly 5 minutes, with an explanation shown after each answer so mistakes turn into learning.</p>
+      </div>
+      <a class="btn solid" href="https://quizizz.com/admin/quiz/5facb755b9b188001bb738e9/adjectives-ed-and-ing-adjectives" target="_blank" rel="noopener">start the test →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FORUM ===================== -->
+<section id="forum" class="sec-forum">
+  <span class="bg-sticker big" style="top:5%;left:5%;">💬</span>
+  <span class="bg-sticker small" style="bottom:6%;right:6%;">📌</span>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">09 · community</span>
+      <h2>The forum: ask, share, discuss</h2>
+      <p>A preview of the wall — real posts live on our Padlet, but here's what the vibe looks like.</p>
+    </div>
+
+    <div class="wall">
+      <div class="wall-head">
+        <h3>🦁 LearningwithLeo Wall</h3>
+        <span class="wall-live"><span class="dotpulse"></span> 128 online</span>
+      </div>
+      <div class="wall-posts">
+
+        <div class="post">
+          <div class="avatar" style="background:var(--ed);">MJ</div>
+          <div class="post-body">
+            <div class="post-head"><span class="post-name">mia_j</span><span class="post-time">2h ago</span></div>
+            <div class="post-text">today was so <strong>tiring</strong> 😩 we had 3 exams. i am literally <strong>exhausted</strong> rn</div>
+            <div class="post-reactions"><span class="react-chip">❤️ 14</span><span class="react-chip">💯 correct usage</span></div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="avatar" style="background:var(--ing);">DK</div>
+          <div class="post-body">
+            <div class="post-head"><span class="post-name">danny.k</span><span class="post-time">4h ago</span></div>
+            <div class="post-text">ngl this new show is so <strong>boring</strong>... anyone else?</div>
+            <div class="post-reactions"><span class="react-chip">😴 8</span><span class="react-chip">↩ 3 replies</span></div>
+            <div class="reply"><strong>@sofia_l:</strong> fr, I was so <strong>bored</strong> I fell asleep 💀</div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="avatar" style="background:var(--violet);">LR</div>
+          <div class="post-body">
+            <div class="post-head"><span class="post-name">leo_rivera</span><span class="post-time">6h ago</span></div>
+            <div class="post-text">quick q — is it "I'm interesting in music" or "I'm interested in music"? 🤔</div>
+            <div class="post-reactions"><span class="react-chip">🙋 helping</span></div>
+            <div class="reply"><strong>@teacher_ana:</strong> "interested" 🙌 — you're the one <em>receiving</em> the interest, so it's -ED. "Interesting" describes the music itself!</div>
+          </div>
+        </div>
+
+        <div class="post">
+          <div class="avatar" style="background:var(--pink-deep);">TP</div>
+          <div class="post-body">
+            <div class="post-head"><span class="post-name">tempest.p</span><span class="post-time">yesterday</span></div>
+            <div class="post-text">just watched a REALLY <strong>shocking</strong> documentary, still <strong>shocked</strong> tbh 😳 highly recommend</div>
+            <div class="post-reactions"><span class="react-chip">😱 21</span><span class="react-chip">🎬 same energy</span></div>
+          </div>
+        </div>
+
+      </div>
+      <div class="wall-cta">
+        <p style="margin-bottom:14px;opacity:0.8;">Want to post for real? Join the live wall and drop your own -ed/-ing sentence.</p>
+        <a class="btn ghost" href="https://padlet.com" target="_blank" rel="noopener">open padlet & join the wall →</a>
+        <p class="mono" style="font-size:0.78rem;opacity:0.6;margin-top:14px;">Teachers: create a free "Wall" or "Backchannel" layout in Padlet and pin the same prompts shown above.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CREDITS / FOOTER ===================== -->
+<footer id="credits">
+  <div class="wrap">
+    <h2>Image & media credits</h2>
+    <ul class="credit-list">
+      <li><strong>Hero photo — "Teacher and students in day school classroom."</strong> U.S. National Archives (NARA), Bureau of Indian Affairs, Navajo Agency, 1949. Public Domain Mark 1.0.
+        <br><a href="https://commons.wikimedia.org/wiki/File:Teacher_and_students_in_day_school_classroom_-_NARA_-_295151.jpg" target="_blank" rel="noopener">View source on Wikimedia Commons</a></li>
+      <li><strong>Reading section photo — "A Sailor reads to a class of kindergarten students at Iroquois Point Elementary School."</strong> U.S. Navy photo, 2010. Public domain (work of the U.S. federal government).
+        <br><a href="https://commons.wikimedia.org/wiki/Category:Reading_to_children" target="_blank" rel="noopener">View source on Wikimedia Commons</a></li>
+      <li><strong>Meme corner GIFs</strong> — four reaction GIFs embedded directly from GIPHY via their official responsive embed player (content stays hosted on and served by giphy.com; nothing is copied or re-hosted):
+        "bored" gif <a href="https://giphy.com/gifs/reaction-cute-school-iDJtR5bJczom5T1tv6" target="_blank" rel="noopener">(source)</a>,
+        "confused" gif by GIPHY Originals <a href="https://giphy.com/gifs/thisisgiphy-reaction-audience-l0K45fwBufXrJM2jK" target="_blank" rel="noopener">(source)</a>,
+        "excited" gif by Brett Eldredge <a href="https://giphy.com/gifs/bretteldredge-brett-eldredge-3oz8xUBD4CZm90iZYQ" target="_blank" rel="noopener">(source)</a>,
+        "tired" gif by GIPHY Studios Originals <a href="https://giphy.com/gifs/studiosoriginals-reaction-gifs-3o6Ztk5ZWTLD7kvw7C" target="_blank" rel="noopener">(source)</a>.</li>
+      <li><strong>YouTube video — "ED vs ING Adjectives in English | 15 Common Pairs Explained."</strong> Published 2025, embedded via YouTube's standard embed player under YouTube's Terms of Service.
+        <br><a href="https://www.youtube.com/watch?v=Qsmw3f4PMrI" target="_blank" rel="noopener">Watch on YouTube</a></li>
+      <li><strong>Mascot, slide-deck illustrations, meme captions, diagrams and all icons</strong> are original artwork created for LearningwithLeo — no external license required.</li>
+      <li><strong>Forum wall</strong> is a mock preview built for this page — sample usernames and posts are illustrative, not real user data. The live version runs on Padlet.</li>
+      <li><strong>Typefaces:</strong> Baloo 2, DM Sans, Archivo Black, Caveat and Space Mono — all SIL Open Font License, served via Google Fonts.</li>
+    </ul>
+
+    <h2 style="margin-top:36px;">Activity credits</h2>
+    <ul class="credit-list">
+      <li>"-ED & -ING Adjectives" interactive explainer — Genially, published by an independent teacher-creator. <a href="https://view.genially.com/66ec51eeb6d4267bd335ea8c/interactive-content--ed-and-ing-adjectives" target="_blank" rel="noopener">Source</a></li>
+      <li>"ED/ING Adjectives — Speaking cards" — Genially. <a href="https://view.genially.com/65997db66cee240014cce9bc/presentation-eding-adjectives-speaking" target="_blank" rel="noopener">Source</a></li>
+      <li>"Participle: -ing vs. -ed adjectives" Quiz — Wordwall community resource. <a href="https://wordwall.net/en-us/community/adjectives-ed-ing" target="_blank" rel="noopener">Source</a></li>
+      <li>"Adjectives Ending — Vocabulary Activity (A2)" Crossword — Wordwall community resource. <a href="https://wordwall.net/resource/64463147/additional-language/adjectives-ending-vocabulary-activity-a2" target="_blank" rel="noopener">Source</a></li>
+      <li>"Adjectives ending in -ed and -ing" Maze Chase — Wordwall community resource. <a href="https://wordwall.net/resource/59187828/adjectives-ending-in-ed-and-ing" target="_blank" rel="noopener">Source</a></li>
+      <li>"Adjectives — ed and ing adjectives" Quiz — Quizizz, created by KAM YU SIN. <a href="https://quizizz.com/admin/quiz/5facb755b9b188001bb738e9/adjectives-ed-and-ing-adjectives" target="_blank" rel="noopener">Source</a></li>
+    </ul>
+
+    <div class="foot-bottom">
+      <span>LearningwithLeo · a free EFL learning space</span>
+      <span>All third-party activities remain the property of their original creators — linked or embedded, not reproduced.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  let current = 0;
+  const slides = document.querySelectorAll('.slide');
+  const total = slides.length;
+  const dotsWrap = document.getElementById('deckDots');
+  slides.forEach((s,i)=>{
+    const d = document.createElement('div');
+    d.className = 'dot' + (i===0 ? ' active' : '');
+    d.onclick = () => goToSlide(i);
+    dotsWrap.appendChild(d);
+  });
+  function render(){
+    slides.forEach((s,i)=> s.classList.toggle('active', i===current));
+    document.querySelectorAll('.dot').forEach((d,i)=> d.classList.toggle('active', i===current));
+    document.getElementById('slideCounter').textContent = (current+1) + ' / ' + total;
+  }
+  function moveSlide(dir){
+    current = (current + dir + total) % total;
+    render();
+  }
+  function goToSlide(i){
+    current = i;
+    render();
+  }
+</script>
+
+</body>
+</html>
