@@ -490,7 +490,31 @@
         <div class="card">
           <h3>Try it yourself</h3>
           <p>Underline every -ED adjective in pink and every -ING adjective in yellow. Then compare with a partner: did the writer feel something, or describe something?</p>
-          <span class="pill-link">📎 download comprehension questions (5 items)</span>
+
+          <button class="pill-link" style="background:none;border:none;border-bottom:3px solid var(--violet);cursor:pointer;padding-left:0;font-size:0.85rem;" onclick="toggleQuestions()" id="qToggleBtn">👀 show comprehension questions (5 items)</button>
+
+          <div id="qBlock" style="display:none;margin-top:16px;">
+            <ol style="padding-left:20px;font-size:1rem;line-height:1.7;">
+              <li>Why does Leo describe the bus ride as <strong>"frustrating"</strong>?</li>
+              <li>Find one -ED adjective and one -ING adjective in the diary. What's the difference between them?</li>
+              <li>True or False: "Leo felt confusing during the listening section." Correct the sentence if it's false.</li>
+              <li>What made Leo feel <strong>"fascinated"</strong>?</li>
+              <li>Rewrite this sentence correctly: "I felt satisfying at the end of the day."</li>
+            </ol>
+            <button class="pill-link" style="background:none;border:none;border-bottom:3px solid var(--ed);cursor:pointer;padding-left:0;font-size:0.8rem;margin-top:6px;" onclick="toggleAnswers()" id="aToggleBtn">🔑 show answer key</button>
+            <div id="aBlock" style="display:none;margin-top:12px;background:var(--mint);border:2px solid var(--ink);border-radius:12px;padding:14px 18px;font-size:0.95rem;">
+              <ol style="padding-left:18px;line-height:1.7;margin:0;">
+                <li>Because the bus was late, which made Leo stressed before an important exam.</li>
+                <li>Example: "exhausting" is -ING (the cause) and "excited" is -ED (the feeling) — any correct pair from the text works.</li>
+                <li>False. -ED describes people: "Leo felt <strong>confused</strong> during the listening section."</li>
+                <li>The reading text about volcanoes.</li>
+                <li>"I felt <strong>satisfied</strong> at the end of the day."</li>
+              </ol>
+            </div>
+            <p style="margin-top:14px;">
+              <a class="pill-link" id="downloadLink" href="#" download="LearningwithLeo-reading-questions.txt">⬇ download as .txt</a>
+            </p>
+          </div>
         </div>
       </div>
     </div>
@@ -749,6 +773,45 @@
     current = i;
     render();
   }
+
+  function toggleQuestions(){
+    const block = document.getElementById('qBlock');
+    const btn = document.getElementById('qToggleBtn');
+    const open = block.style.display !== 'none';
+    block.style.display = open ? 'none' : 'block';
+    btn.textContent = open ? '👀 show comprehension questions (5 items)' : '🙈 hide questions';
+  }
+  function toggleAnswers(){
+    const block = document.getElementById('aBlock');
+    const btn = document.getElementById('aToggleBtn');
+    const open = block.style.display !== 'none';
+    block.style.display = open ? 'none' : 'block';
+    btn.textContent = open ? '🔑 show answer key' : '🙈 hide answer key';
+  }
+
+  const questionsFileText = `LearningwithLeo — Reading Comprehension
+"Leo's diary: a tiring but exciting day"
+
+TEXT
+"Today was exhausting. I woke up feeling excited because it was my first English exam, but the bus ride was so frustrating — it was late! By the time I got there I felt a bit stressed. The listening section was genuinely confusing, but the reading text about volcanoes was actually fascinating. I left feeling tired but satisfied."
+
+QUESTIONS
+1. Why does Leo describe the bus ride as "frustrating"?
+2. Find one -ED adjective and one -ING adjective in the diary. What's the difference between them?
+3. True or False: "Leo felt confusing during the listening section." Correct the sentence if it's false.
+4. What made Leo feel "fascinated"?
+5. Rewrite this sentence correctly: "I felt satisfying at the end of the day."
+
+ANSWER KEY
+1. Because the bus was late, which made Leo stressed before an important exam.
+2. Example: "exhausting" is -ING (the cause) and "excited" is -ED (the feeling) — any correct pair from the text works.
+3. False. -ED describes people: "Leo felt confused during the listening section."
+4. The reading text about volcanoes.
+5. "I felt satisfied at the end of the day."
+
+— LearningwithLeo`;
+
+  document.getElementById('downloadLink').href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(questionsFileText);
 </script>
 
 </body>
